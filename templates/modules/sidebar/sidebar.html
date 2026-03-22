@@ -34,6 +34,11 @@
         <div th:if="${component == 'tagCloud' }">
           <th:block th:replace="~{modules/sidebar/tag-cloud}"></th:block>
         </div>
+
+        <!-- 考研调剂资讯 -->
+        <div th:if="${component == 'transferNews' }">
+          <th:block th:replace="~{modules/sidebar/transfer-news}"></th:block>
+        </div>
       </th:block>
     </th:block>
   </div>

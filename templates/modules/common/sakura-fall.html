@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymleaf.org">
+  <div
+    th:fragment="sakura-fall"
+    x-data="{
+      sakuraInstance: null,
+      isSakuraTheme: false,
+      init() {
+        this.checkSakuraTheme();
+      },
+      checkSakuraTheme() {
+        const theme = document.documentElement.getAttribute('data-theme');
+        this.isSakuraTheme = theme === 'sakura';
+        
+        if (this.isSakuraTheme && this.$store.settings?.common?.enableSakuraFall !== false) {
+          setTimeout(() => {
+            this.initSakura();
+          }, 300);
+        }
+      },
+      initSakura() {
+        if (this.sakuraInstance) return;
+        
+        const container = this.$refs.sakuraContainer;
+        if (!container) return;
+        
+        import('/themes/theme-Ideaflow/assets/effects/sakura-fall.js').then((module) => {
+          const SakuraFallEffect = module.default;
+          this.sakuraInstance = new SakuraFallEffect({
+            petalCount: 25,
+            fallSpeed: 1,
+            swayAmplitude: 50
+          });
+          this.sakuraInstance.init(container);
+          this.sakuraInstance.start();
+          container.classList.add('active');
+        }).catch(err => {
+          console.warn('Failed to load sakura effect:', err);
+        });
+      },
+      destroySakura() {
+        if (this.sakuraInstance) {
+          this.sakuraInstance.destroy();
+          this.sakuraInstance = null;
+        }
+        if (this.$refs.sakuraContainer) {
+          this.$refs.sakuraContainer.classList.remove('active');
+        }
+      }
+    }"
+    x-effect="
+      const theme = document.documentElement.getAttribute('data-theme');
+      const isSakura = theme === 'sakura';
+      if (isSakura && !sakuraInstance && $store.settings?.common?.enableSakuraFall !== false) {
+        initSakura();
+      } else if (!isSakura && sakuraInstance) {
+        destroySakura();
+      }
+    "
+    x-ref="sakuraContainer"
+    class="sakura-container"
+  ></div>
+</html>

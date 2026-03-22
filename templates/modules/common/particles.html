@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymleaf.org">
+  <div
+    th:fragment="particles"
+    th:if="${theme.config.common.showParticlesEffect != false}"
+    x-data="{
+      particlesInstance: null,
+      init() {
+        if (window.innerWidth < 768) return;
+        
+        const enableParticles = this.$store.settings?.common?.enableParticles;
+        if (enableParticles === false) return;
+        
+        setTimeout(() => {
+          this.initParticles();
+        }, 300);
+      },
+      initParticles() {
+        const container = this.$refs.particlesContainer;
+        if (!container) return;
+        
+        import('/themes/theme-Ideaflow/assets/effects/particles.js').then((module) => {
+          const ParticlesEffect = module.default;
+          const theme = document.documentElement.getAttribute('data-theme') || 'purple';
+          this.particlesInstance = new ParticlesEffect({
+            interactive: true,
+            mouseRadius: 150,
+            speed: 0.5
+          });
+          this.particlesInstance.setThemeColors(theme);
+          this.particlesInstance.init(container);
+          this.particlesInstance.start();
+        }).catch(err => {
+          console.warn('Failed to load particles effect:', err);
+        });
+      },
+      updateTheme(theme) {
+        if (this.particlesInstance) {
+          this.particlesInstance.setThemeColors(theme);
+        }
+      }
+    }"
+    x-effect="updateTheme(document.documentElement.getAttribute('data-theme'))"
+    x-ref="particlesContainer"
+    class="particles-container"
+    :class="{ 'active': particlesInstance !== null }"
+  ></div>
+</html>

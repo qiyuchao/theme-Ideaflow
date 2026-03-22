@@ -87,6 +87,8 @@ spec:
               value: hotPosts
             - label: 标签
               value: tagCloud
+            - label: 考研调剂资讯
+              value: transferNews
     - group: common
       label: 公共配置
       formSchema:
@@ -303,3 +305,57 @@ spec:
               label: 图标
               value: ""
               help: "使用SVG图标代码"
+    - group: sakura
+      label: 樱花主题与特效
+      formSchema:
+        - $formkit: checkbox
+          name: enableParticlesEffect
+          label: 启用3D粒子特效
+          value: true
+          help: "设置是否在页面显示3D粒子特效"
+        - $formkit: checkbox
+          name: enableSakuraFall
+          label: 启用樱花飘落动画
+          value: false
+          help: "设置是否显示浪漫的樱花飘落效果（仅樱花主题下生效）"
+    - group: wallpaper
+      label: 壁纸设置
+      formSchema:
+        - $formkit: select
+          name: wallpaperCategory
+          label: 壁纸分类
+          value: "none"
+          options:
+            - label: 不使用壁纸
+              value: none
+            - label: 樱花系列
+              value: sakura
+            - label: 浪漫系列
+              value: romantic
+            - label: 自然风光
+              value: nature
+            - label: 日落晚霞
+              value: sunset
+            - label: 星空宇宙
+              value: space
+          help: "选择壁纸分类后将自动更换背景"
+    - group: transfer
+      label: 考研调剂资讯
+      formSchema:
+        - $formkit: checkbox
+          name: enableTransfer
+          label: 启用调剂资讯功能
+          value: false
+          help: "设置是否在侧边栏显示考研调剂资讯"
+        - $formkit: checkbox
+          name: showSidebarWidget
+          label: 侧边栏显示最新资讯
+          value: true
+          help: "设置是否在侧边栏显示最新调剂信息"
+        - $formkit: number
+          name: sidebarItemCount
+          label: 侧边栏显示条数
+          value: 5
+          min: 3
+          max: 8
+          help: "设置侧边栏显示的调剂信息条数"

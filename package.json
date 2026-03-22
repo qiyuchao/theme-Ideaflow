@@ -1,8 +1,9 @@
 {
   "license": "GPL-3.0",
   "scripts": {
-    "build": "vite build && pnpm package",
+    "build": "vite build && pnpm build:effects && pnpm package",
     "build-only": "vite build",
+    "build:effects": "esbuild src/effects/particles.ts --bundle --outfile=templates/assets/effects/particles.js --format=iife --global-name=ParticlesEffect && esbuild src/effects/sakura-fall.ts --bundle --outfile=templates/assets/effects/sakura-fall.js --format=iife --global-name=SakuraFallEffect",
     "dev": "vite build --watch",
     "lint": "eslint ./src --ext .js,.cjs,.mjs,.ts,.cts,.mts --ignore-path .gitignore",
     "package": "npx @halo-dev/theme-package-cli",

@@ -37,3 +37,7 @@ spec:
         description: 素笺存忆
         screenshot:
         file: category_tag.html
+      - name: 考研调剂资讯
+        description: 考研调剂资讯聚合页面
+        screenshot:
+        file: transfer.html

@@ -395,3 +395,97 @@
   --shadow-md: rgba(45, 52, 54, 0.1);
   --shadow-lg: rgba(45, 52, 54, 0.15);
 }
+
+/* 樱花主题 - 亮色模式 */
+[data-theme="sakura"] {
+  --scrollbar-track: #FFF0F5;
+  --scrollbar-thumb: #EC407A;
+  --scrollbar-thumb-hover: #D81B60;
+
+  --primary: #EC407A;
+  --primary-hover: #D81B60;
+  --primary-active: #C2185B;
+  --secondary: #F8BBD0;
+  --secondary-hover: #F48FB1;
+  --secondary-active: #F06292;
+  --accent: #CE93D8;
+  --accent-hover: #BA68C8;
+  --accent-active: #AB47BC;
+
+  --neutral: #4A5568;
+  --neutral-hover: #718096;
+  --neutral-active: #2D3748;
+
+  --base-100: #FFFFFF;
+  --base-200: #FFF5F7;
+  --base-300: #FFE4EC;
+  --base-content: #2D3748;
+
+  --info: #EC407A;
+  --info-content: #FFFFFF;
+  --success: #68D391;
+  --success-content: #FFFFFF;
+  --warning: #F6AD55;
+  --warning-content: #FFFFFF;
+  --error: #FC8181;
+  --error-content: #FFFFFF;
+
+  --text-base: #2D3748;
+  --text-muted: #718096;
+  --text-disabled: #CBD5E0;
+  --text-placeholder: #A0AEC0;
+
+  --border-base: #FECDD3;
+  --border-light: #FFF5F7;
+
+  --shadow-sm: rgba(236, 64, 122, 0.05);
+  --shadow-md: rgba(236, 64, 122, 0.1);
+  --shadow-lg: rgba(236, 64, 122, 0.15);
+}
+
+/* 樱花主题 - 暗色模式（配合 dark class） */
+.dark[data-theme="sakura"] {
+  --scrollbar-track: #2D1F24;
+  --scrollbar-thumb: #EC407A;
+  --scrollbar-thumb-hover: #F06292;
+
+  --primary: #F06292;
+  --primary-hover: #EC407A;
+  --primary-active: #D81B60;
+  --secondary: #F8BBD0;
+  --secondary-hover: #FCE4EC;
+  --secondary-active: #F48FB1;
+  --accent: #CE93D8;
+  --accent-hover: #E1BEE7;
+  --accent-active: #BA68C8;
+
+  --neutral: #A0AEC0;
+  --neutral-hover: #CBD5E0;
+  --neutral-active: #718096;
+
+  --base-100: #1A1014;
+  --base-200: #2D1F24;
+  --base-300: #3D2830;
+  --base-content: #F7F7F7;
+
+  --info: #F06292;
+  --info-content: #FFFFFF;
+  --success: #68D391;
+  --success-content: #1A1014;
+  --warning: #F6AD55;
+  --warning-content: #1A1014;
+  --error: #FC8181;
+  --error-content: #FFFFFF;
+
+  --text-base: #F7F7F7;
+  --text-muted: #CBD5E0;
+  --text-disabled: #718096;
+  --text-placeholder: #A0AEC0;
+
+  --border-base: #3D2830;
+  --border-light: #2D1F24;
+
+  --shadow-sm: rgba(0, 0, 0, 0.3);
+  --shadow-md: rgba(0, 0, 0, 0.5);
+  --shadow-lg: rgba(0, 0, 0, 0.7);
+}
